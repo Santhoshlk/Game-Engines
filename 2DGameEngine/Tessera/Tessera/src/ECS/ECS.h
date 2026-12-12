@@ -41,7 +41,7 @@ public:
     Signature GetSignature() const;
     std::vector<Entity>& GetSysteemEntities();
 
-    ~System() = default;
+   virtual ~System() = default;
 
     
 };

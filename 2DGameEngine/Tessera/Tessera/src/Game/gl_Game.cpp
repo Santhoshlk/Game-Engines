@@ -18,78 +18,78 @@ gl_Game::gl_Game(bool vsync, int w, int h, int fps) :bVsync(vsync)
 }
 void gl_Game::Initialize()
 {
+    // Init SDL
     if (!SDL_Init(SDL_INIT_AUDIO | SDL_INIT_VIDEO))
     {
-        printf("The Sdl has not been initialized correctly\n");
+        printf("The SDL has not been Initialized Properly");
+        SDL_Quit();
         return;
     }
 
-    // set the window hint
+    // Set The window Properties and Create the window
+
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION,4);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG | SDL_GL_CONTEXT_DEBUG_FLAG);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK,SDL_GL_CONTEXT_PROFILE_CORE);
 
 
-    //TODO: add double buffer add vsync add depth 
-   
+    SDL_Window* mainWindow = SDL_CreateWindow("Main Window",width,height,SDL_WINDOW_BORDERLESS | SDL_WINDOW_OPENGL);
 
- 
-
-
-    SDL_Window* mainwindow = SDL_CreateWindow("Game Window", width, height, SDL_WINDOW_OPENGL | SDL_WINDOW_BORDERLESS);
-        
-    if (!mainwindow)
+    if (!mainWindow)
     {
-        printf("The sdl window creation has not been initialized correctly\n");
+        printf("The Window Creation has Failed");
         SDL_Quit();
         return;
     }
-    GameWindow = mainwindow;
 
-    const SDL_DisplayMode* Display = SDL_GetCurrentDisplayMode(SDL_GetPrimaryDisplay());
+    GameWindow = mainWindow;
+    // keep it true Fullscreen
+    const SDL_DisplayMode* DisplayMode = SDL_GetCurrentDisplayMode(SDL_GetPrimaryDisplay());
 
-    SDL_SetWindowFullscreenMode(GameWindow, Display);
+    SDL_SetWindowFullscreenMode(GameWindow, DisplayMode);
     SDL_SetWindowFullscreen(GameWindow, true);
 
-    SDL_GLContext Context = SDL_GL_CreateContext(GameWindow);
 
-    if (!Context)
+    //Create a context
+    SDL_GLContext CurrentContext = SDL_GL_CreateContext(GameWindow);
+
+    if (!CurrentContext)
     {
-
-        std::cout << "The error in creating the context :" << SDL_GetError() << std::endl;
-        printf("The sdl context has not been able to be initialized properly\n");
-        SDL_GL_DestroyContext(Context);
+        printf("The Context  Creation Failed");
         SDL_DestroyWindow(GameWindow);
+        GameWindow = nullptr;
+        SDL_GL_DestroyContext(CurrentContext);
         SDL_Quit();
         return;
     }
 
+    // now add vsync
 
-    // NOTE: Vsync should only be set after context has been created
     SDL_GL_SetSwapInterval(bVsync);
-     
-    int framebufferwidth, framebufferheight;
 
-    //TO GET THE WINDOW SIZE IN PIXELS
+    // Get the FrameBuffer size for viewport
 
-    SDL_GetWindowSizeInPixels(GameWindow,&framebufferwidth,&framebufferheight);
+    int FrameBufferWidth, FrameBufferHeight;
+
+    SDL_GetWindowSizeInPixels(GameWindow,&FrameBufferWidth,&FrameBufferHeight);
 
     glewExperimental = GL_TRUE;
 
-
-    //Glew init
     if (glewInit()!=GLEW_OK)
     {
-        
-        printf("The glew has not been initialized properly\n");
-
-        SDL_GL_DestroyContext(Context);
+        printf("The Glew Initialization Failed");
         SDL_DestroyWindow(GameWindow);
+        GameWindow = nullptr;
+        SDL_GL_DestroyContext(CurrentContext);
         SDL_Quit();
         return;
     }
-    glViewport(0,0,framebufferwidth,framebufferheight);
+
+    glViewport(0, 0, FrameBufferWidth, FrameBufferHeight);
+
+
+
 }
 
 void gl_Game::Setup()
@@ -130,8 +130,7 @@ void gl_Game::ProcessInput()
 
 void gl_Game::Update()
 {
-    // here
-    PlayerPosition.x += velocity.x*deltatime;
+  
     Game::Update();
 
     //TODO :
@@ -140,30 +139,11 @@ void gl_Game::Update()
 
 void gl_Game::Render()
 {
-    Game::Render();
-
+    
     renderer->Clear();
 
-   
-    // do rendering here
-
-    //Todo : actual rendering.
-    // glm::mat4 proj = glm::ortho(0.f, (float)width, (float)height,0.f, -1.f, 1.f);
-    //
-    // Rectangle rect(10.f, 10.f, 10.f, 20.f);
-    //
-    // renderer->Rect(rect,proj);
-
-    glm::mat4 proj = glm::ortho(0.f, (float)width, (float)height,0.f, -1.f, 1.f);
-
-    Rectangle rect(PlayerPosition.x,PlayerPosition.y,10,20);
-
-    renderer->Rect(rect,proj);
+    // do the rendering
 
 
-
-  // swap buffer
     SDL_GL_SwapWindow(GameWindow);
-
-
 }

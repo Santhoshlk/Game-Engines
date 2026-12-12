@@ -19,7 +19,7 @@ public:
 
     virtual  void Run() override;
     virtual void Destroy() override;
-    ~gl_Game();
+    virtual  ~gl_Game();
 
 
 protected:
