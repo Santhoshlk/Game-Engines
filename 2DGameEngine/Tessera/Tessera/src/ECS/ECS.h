@@ -20,12 +20,25 @@ public:
 
 
 
-class Component
+class BaseComponent
 {
   protected:
-      Signature ComponentSignature;
-public:
+      static int nextid;
 };
+
+template<typename T>
+class Component : public BaseComponent
+{
+public:
+    static int GetId()
+    {
+        static int id = nextid++;
+        return id;
+    }
+
+
+};
+
 
 
 class System
@@ -36,9 +49,17 @@ class System
 public:
 
     System() = default;
-    ~System() = default;
+   virtual ~System() = default;
 
     System(const Signature& signature) : SystemSignature(signature) { };
+
+    template<typename T>
+    void RequiredComponents()
+    {
+        SystemSignature.set(Component<T>::GetId());
+    }
+
+
 
     void AddEntity(Entity entity);
 
@@ -48,4 +69,9 @@ public:
 
    const Signature& GetSystemSignature() const;
 
+};
+
+class Registy
+{
+    
 };

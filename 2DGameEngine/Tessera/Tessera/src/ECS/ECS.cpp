@@ -8,7 +8,7 @@ int Entity::GetId() const
     return id;
 }
 
-
+int BaseComponent::nextid = 0;
 
 void System::AddEntity(Entity entity)
 {
