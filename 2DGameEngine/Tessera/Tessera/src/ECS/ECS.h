@@ -2,51 +2,50 @@
 #include <bitset>
 #include <vector>
 
-constexpr unsigned int Max_Components = 32;
+const unsigned int Max_Components = 32;
 
-typedef std::bitset<Max_Components> Signature;
+using Signature = std::bitset<Max_Components>;
 
 class Entity
 {
     int id;
+
 public:
-    Entity(int eid) : id(eid) {}
+    Entity() = default;
 
-    int GetEntityId() const;
+    Entity(int id)  : id(id) {}
 
-
-    ~Entity();
-
+    int GetId() const;
 };
 
 
 
 class Component
 {
-    
+  protected:
+      Signature ComponentSignature;
+public:
 };
+
 
 class System
 {
-private:
     Signature SystemSignature;
-    std::vector<Entity> Entities;
+    std::vector<Entity> entites;
 
 public:
-    System(const Signature& signature) : SystemSignature(signature) {}
+
     System() = default;
+    ~System() = default;
 
-    void PushEntity(const Entity& e);
-    void PopEntity(const Entity& e);
-    Signature GetSignature() const;
-    std::vector<Entity>& GetSysteemEntities();
+    System(const Signature& signature) : SystemSignature(signature) { };
 
-   virtual ~System() = default;
+    void AddEntity(Entity entity);
 
-    
-};
+    void PopEntity(Entity entity);
 
-class Registry
-{
-    
+    std::vector<Entity>& GetSystemEntities();
+
+   const Signature& GetSystemSignature() const;
+
 };

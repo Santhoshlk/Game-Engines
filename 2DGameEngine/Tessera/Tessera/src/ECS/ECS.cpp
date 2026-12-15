@@ -1,29 +1,29 @@
-#include "ECS.h"
+#include "ECS/ECS.h"
 
-int Entity::GetEntityId() const
+int Entity::GetId() const
 {
-    return  id;
+    if (id < 0)
+        printf("The Entity is invalid please delete it.");
+  
+    return id;
 }
 
-Entity::~Entity()
-{
-    id = -1;
-}
 
-void System::PushEntity(const Entity& e)
-{
-}
 
-void System::PopEntity(const Entity& e)
+void System::AddEntity(Entity entity)
 {
 }
 
-Signature System::GetSignature() const
+void System::PopEntity(Entity entity)
+{
+}
+
+std::vector<Entity>& System::GetSystemEntities() 
+{
+    return entites;
+}
+
+const Signature& System::GetSystemSignature() const
 {
     return SystemSignature;
-}
-
-std::vector<Entity>& System::GetSysteemEntities() 
-{
-    return Entities;
 }

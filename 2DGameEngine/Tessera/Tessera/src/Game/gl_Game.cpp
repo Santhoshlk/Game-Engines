@@ -57,9 +57,9 @@ void gl_Game::Initialize()
     if (!CurrentContext)
     {
         printf("The Context  Creation Failed");
+        SDL_GL_DestroyContext(CurrentContext);
         SDL_DestroyWindow(GameWindow);
         GameWindow = nullptr;
-        SDL_GL_DestroyContext(CurrentContext);
         SDL_Quit();
         return;
     }
@@ -79,9 +79,9 @@ void gl_Game::Initialize()
     if (glewInit()!=GLEW_OK)
     {
         printf("The Glew Initialization Failed");
+        SDL_GL_DestroyContext(CurrentContext);
         SDL_DestroyWindow(GameWindow);
         GameWindow = nullptr;
-        SDL_GL_DestroyContext(CurrentContext);
         SDL_Quit();
         return;
     }
@@ -110,12 +110,15 @@ void gl_Game::Run()
 
 void gl_Game::Destroy()
 {
-    //Todo : destroy gl ones.
-    Game::Destroy();
+    SDL_DestroyWindow(GameWindow);
+    GameWindow = nullptr;
+    SDL_Quit();
+    
 }
 
 gl_Game::~gl_Game()
 {
+    Destroy();
     std::cout << "The gl game instance has been destroyed ." << std::endl;
 }
 
