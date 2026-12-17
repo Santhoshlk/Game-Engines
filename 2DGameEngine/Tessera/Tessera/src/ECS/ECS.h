@@ -1,6 +1,7 @@
 #pragma once
 #include <bitset>
 #include <vector>
+#include <iostream>
 
 const unsigned int Max_Components = 32;
 
@@ -16,7 +17,36 @@ public:
     Entity(int id)  : id(id) {}
 
     int GetId() const;
+
+    bool operator ==(const Entity& other)
+    {
+        return id == other.id;
+    }
+
+    bool operator !=(const Entity& other)
+    {
+        return id != other.id;
+    }
+    bool operator <(const Entity& other)
+    {
+        return id < other.id;
+    }
+
+    bool operator > (const Entity& other)
+    {
+        return id > other.id;
+    }
+
+    Entity& operator=(const Entity& other)
+    {
+        id = other.id;
+        return *this;
+    }
+
+    friend std::ostream& operator<< (std::ostream& ost, const Entity& entity);
 };
+
+
 
 
 
@@ -44,7 +74,7 @@ public:
 class System
 {
     Signature SystemSignature;
-    std::vector<Entity> entites;
+    std::vector<Entity> entities;
 
 public:
 
