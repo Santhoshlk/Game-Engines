@@ -40,3 +40,8 @@ std::ostream& operator<< (std::ostream& ost, const Entity& entity)
     ost << "The Entity id is :" << entity.id << std::endl;
     return ost;
 }
+
+World::~World()
+{
+    std::cout << "The world instance is destroyed." << std::endl;
+}

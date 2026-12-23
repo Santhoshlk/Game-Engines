@@ -7,6 +7,7 @@ const unsigned int Max_Components = 32;
 
 using Signature = std::bitset<Max_Components>;
 
+
 class Entity
 {
     int id;
@@ -48,7 +49,10 @@ public:
 
 
 
+class Pool
+{
 
+};
 
 class BaseComponent
 {
@@ -101,7 +105,28 @@ public:
 
 };
 
-class Registy
+class World
 {
-    
+    std::size_t Entities_num = 0;
+
+    std::vector<Pool*> componentPools;
+
+public:
+    World() = default;
+
+    World(const World& world) = delete;
+
+    Entity CreateEntity();
+
+    void DestroyEntity();
+
+    template<typename T>
+    void AddComponent();
+
+    template<typename T>
+    void DeleteComponent();
+
+    ~World();
+
+
 };
