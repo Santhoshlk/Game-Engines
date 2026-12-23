@@ -43,5 +43,10 @@ std::ostream& operator<< (std::ostream& ost, const Entity& entity)
 
 World::~World()
 {
+    for (int i = 0; i < componentPools.size(); i++)
+    {
+        delete  componentPools[i];
+    }
+
     std::cout << "The world instance is destroyed." << std::endl;
 }

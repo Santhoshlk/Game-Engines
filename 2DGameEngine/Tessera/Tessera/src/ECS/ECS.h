@@ -2,6 +2,7 @@
 #include <bitset>
 #include <vector>
 #include <iostream>
+#include <cassert>
 
 const unsigned int Max_Components = 32;
 
@@ -49,10 +50,7 @@ public:
 
 
 
-class Pool
-{
 
-};
 
 class BaseComponent
 {
@@ -105,6 +103,55 @@ public:
 
 };
 
+template<typename T>
+class Pool
+{
+    std::vector<T> components;
+
+public:
+    // keep the definitions is header
+    Pool() = default;
+    ~Pool() = default;
+
+    bool isEmpty() const
+    {
+        return components.empty();
+    }
+
+    int GetSize() const
+    {
+        return components.size();
+    }
+
+    void Addcomponent(const T& obj)
+    {
+        components.emplace_back(obj);
+    }
+    
+
+    void SetvalueatIndex(unsigned int index, const T& obj)
+    {
+        components[index] = obj;
+    }
+
+    T& Get(unsigned int index)
+    {
+        assert("Access violation out of bounds!!" && index < components.size());
+        return components[index];
+    }
+
+    T& operator [] (unsigned int index)
+    {
+        assert("Access violation out of bounds!!" && index < components.size());
+        return components[index];
+    }
+    
+
+};
+
+
+
+
 class World
 {
     std::size_t Entities_num = 0;
@@ -116,15 +163,15 @@ public:
 
     World(const World& world) = delete;
 
-    Entity CreateEntity();
+    //Entity CreateEntity();
 
-    void DestroyEntity();
+    //void DestroyEntity();
 
-    template<typename T>
-    void AddComponent();
+    //template<typename T>
+    //void AddComponent();
 
-    template<typename T>
-    void DeleteComponent();
+    //template<typename T>
+    //void DeleteComponent();
 
     ~World();
 
