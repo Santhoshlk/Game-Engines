@@ -3,6 +3,8 @@
 #include <vector>
 #include <iostream>
 #include <cassert>
+#include <unordered_map>
+#include <typeindex>
 
 const unsigned int Max_Components = 32;
 
@@ -103,8 +105,15 @@ public:
 
 };
 
+class IPool
+{
+public:
+    virtual ~IPool() = default;
+};
+
+
 template<typename T>
-class Pool
+class Pool : public IPool
 {
     std::vector<T> components;
 
@@ -164,26 +173,38 @@ public:
 
 
 
+
 class World
 {
     std::size_t Entities_num = 0;
 
-    std::vector<Pool*> componentPools;
+    std::vector<IPool*> componentPools;
+
+    std::vector<Signature> entitySignature;
+
+    std::unordered_map<std::type_index, System*> systems;
 
 public:
     World() = default;
 
     World(const World& world) = delete;
+    void operator =(const World& world) = delete;
 
-    //Entity CreateEntity();
+    //TODO
 
-    //void DestroyEntity();
+   // CreateEntity()
+   // DestroyEntity(Entity entity);
+    // AddComponent(Entity entity);
+    //RemoveComponent(Entity entity);
+    //HasComponent(Entity entity);
+    //GetComponent(Entity entity);
+    //AddSystem();
+    //HasSystem();
+    //GetSystem();
+    //RemoveSystem();
 
-    //template<typename T>
-    //void AddComponent();
-
-    //template<typename T>
-    //void DeleteComponent();
+    
+  
 
     ~World();
 
