@@ -113,6 +113,11 @@ public:
     Pool() = default;
     ~Pool() = default;
 
+    Pool(unsigned int size = 50)
+    {
+        components.resize(size);
+    }
+
     bool isEmpty() const
     {
         return components.empty();
@@ -126,6 +131,13 @@ public:
     void Addcomponent(const T& obj)
     {
         components.emplace_back(obj);
+    }
+
+    void Resize(unsigned int size)
+    {
+        if (size < components.size())
+            return;
+        components.resize(size);
     }
     
 
