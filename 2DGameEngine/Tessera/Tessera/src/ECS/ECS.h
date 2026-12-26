@@ -5,6 +5,7 @@
 #include <cassert>
 #include <unordered_map>
 #include <typeindex>
+#include <set>
 
 const unsigned int Max_Components = 32;
 
@@ -20,28 +21,30 @@ public:
 
     Entity(int id)  : id(id) {}
 
+    Entity(const Entity& entity) = default;
+
     int GetId() const;
 
-    bool operator ==(const Entity& other)
+    bool operator ==(const Entity& other) const
     {
         return id == other.id;
     }
 
-    bool operator !=(const Entity& other)
+    bool operator !=(const Entity& other) const
     {
         return id != other.id;
     }
-    bool operator <(const Entity& other)
+    bool operator <(const  Entity & other) const
     {
         return id < other.id;
     }
 
-    bool operator > (const Entity& other)
+    bool operator > ( Entity & other) const
     {
         return id > other.id;
     }
 
-    Entity& operator=(const Entity& other)
+    Entity& operator=(const Entity& other) 
     {
         id = other.id;
         return *this;
@@ -184,6 +187,10 @@ class World
 
     std::unordered_map<std::type_index, System*> systems;
 
+
+    std::set<Entity> EntitiesTobeAdded;
+    std::set<Entity> EntitesTobeDestroyed;
+
 public:
     World() = default;
 
@@ -203,6 +210,22 @@ public:
     //GetSystem();
     //RemoveSystem();
 
+    Entity CreateEntity();
+    void DestroyEntity(Entity entity);
+
+    template<typename T>
+    void AddComponent(Entity entity)
+    {
+         // valid entity
+        if (entity.GetId() >= entitySignature.size()) return;
+
+        entitySignature[entity.GetId()].set(Component<T>::GetId());
+    }
+
+
+    void Update();
+    void Render();
+
     
   
 
@@ -210,3 +233,5 @@ public:
 
 
 };
+
+

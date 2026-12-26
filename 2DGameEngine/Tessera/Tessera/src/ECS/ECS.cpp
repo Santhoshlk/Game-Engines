@@ -1,5 +1,6 @@
 #include "ECS/ECS.h"
 #include <algorithm>
+#include "Logger.h"
 
 int Entity::GetId() const
 {
@@ -39,6 +40,33 @@ std::ostream& operator<< (std::ostream& ost, const Entity& entity)
 {
     ost << "The Entity id is :" << entity.id << std::endl;
     return ost;
+}
+
+Entity World::CreateEntity()
+{
+    int id = Entities_num++;
+
+    if (id >= entitySignature.size())
+    {
+        entitySignature.resize(id + 1);
+    }
+    
+    Entity entity(id);
+    Logger::Log(LogType::Info,"Entity with id :"+std::to_string(id)+"is Created.");
+    EntitiesTobeAdded.insert(entity);
+    return entity;
+}
+
+void World::DestroyEntity(Entity entity)
+{
+}
+
+void World::Update()
+{
+}
+
+void World::Render()
+{
 }
 
 World::~World()
