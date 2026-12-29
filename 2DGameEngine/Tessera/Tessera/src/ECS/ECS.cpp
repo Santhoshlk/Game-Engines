@@ -63,6 +63,9 @@ void World::DestroyEntity(Entity entity)
 
 void World::Update()
 {
+    //Here the upadate and the system happens 
+
+    // then the entity creation and deltetion happens.
 }
 
 void World::Render()
