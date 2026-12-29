@@ -135,6 +135,12 @@ public:
         return components.empty();
     }
 
+    void RemoveComponent(Entity entity)
+    {
+
+        components[entity.GetId()] = T();
+    }
+
     int GetSize() const
     {
         return components.size();
@@ -257,6 +263,29 @@ public:
 
     }
 
+    template<typename T>
+    void RemoveComponent(Entity entity)
+    {
+        const int Entityid = entity.GetId();
+        const int Componentid = Component<T>::GetId();
+        Pool<T>* currentPool = static_cast<Pool<T>*>(componentPools[Componentid]);
+
+        if (!currentPool)
+        {
+            std::cout << "The Current Pool is not valid"<<std::endl;
+            return;
+        }
+
+        currentPool->RemoveComponent(entity);
+
+        entitySignature[Entityid].reset(Componentid);
+    }
+
+    template<typename T>
+    bool HasComponent(Entity entity) const
+    {
+        return entitySignature[entity.GetId()].test(Component<T>::GetId());
+    }
 
     void Update();
     void Render();
