@@ -213,13 +213,48 @@ public:
     Entity CreateEntity();
     void DestroyEntity(Entity entity);
 
-    template<typename T>
-    void AddComponent(Entity entity)
+    template<typename T,typename ...TArgs>
+    void AddComponent(Entity entity,TArgs&& ... args)
     {
-         // valid entity
-        if (entity.GetId() >= entitySignature.size()) return;
+        const int entityid = entity.GetId();
+        const int Componentid = Component<T>::GetId();
 
-        entitySignature[entity.GetId()].set(Component<T>::GetId());
+       // is my component pool valid
+        if (Componentid>=componentPools.size())
+        {
+            componentPools.resize(Componentid + 1);
+        }
+
+        // this can be when new or even empty
+        if (!componentPools[Componentid])
+        {
+            Pool<T>* newPool = new Pool<T>();
+            componentPools[Componentid] = newPool;
+            //now u have a valid Pool
+        }
+
+        // is my entity id valid
+        Pool<T>* currentPool = dynamic_cast<Pool<T>*>(componentPools[Componentid]);
+
+        if (!currentPool)
+        {
+            std::cout << "The id or the type is wrong" << std::endl;
+            return;
+        }
+
+        if (entityid >=currentPool->GetSize())
+        {
+            currentPool->Resize(entityid+1);
+        }
+
+        // now create ur T component using perfect forwarding
+        T ComponentValue(std::forward<TArgs>(args)...);
+
+        currentPool->SetvalueatIndex(entityid, ComponentValue);
+
+        // set the valid signature finally
+        entitySignature[entityid].set(Componentid);
+
     }
 
 
